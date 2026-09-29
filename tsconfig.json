@@ -5,7 +5,7 @@
     "target": "ESNext",
     "module": "ESNext",
     "moduleDetection": "force",
-    "jsx": "preserve",
+	"jsx": "preserve",
     "jsxImportSource": "@solidjs/web",
     "allowJs": true,
     "moduleResolution": "bundler",

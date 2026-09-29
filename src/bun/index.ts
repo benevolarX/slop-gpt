@@ -3,13 +3,13 @@ import { BrowserWindow } from "electrobun/main";
 
 // Create the main application window
 const mainWindow = new BrowserWindow({
-  title: "Hello Electrobun!",
+  title: "SLOP-GPT",
   url: "views://mainview/index.html",
   frame: {
-    width: 800,
-    height: 800,
-    x: 200,
-    y: 200,
+    width: 1920,
+    height: 1080,
+    x: 50,
+    y: 5,
   },
 });
 

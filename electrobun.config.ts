@@ -20,6 +20,8 @@ export default {
     copy: {
       "src/mainview/index.html": "views/mainview/index.html",
       "src/mainview/index.css": "views/mainview/index.css",
+	  // "dist/index.html": "views/mainview/index.html",
+	  // "dist/assets": "views/mainview/assets",
     },
     mac: {
       bundleCEF: false,
