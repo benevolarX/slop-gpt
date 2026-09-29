@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [solid()],
   resolve: {
     alias: electrobunViteAliases(resolve(import.meta.dirname, ".hutch/devkit")),
-	// alias: electrobunViteAliases(resolve(__dirname, ".hutch/devkit")),
+	  //alias: electrobunViteAliases(resolve(__dirname, ".hutch/devkit")),
   },
   root: "src/mainview",
   build: {

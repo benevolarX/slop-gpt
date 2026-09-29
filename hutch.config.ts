@@ -12,8 +12,10 @@ export default {
 		build: "hutch electrobun prepare && hutch pm exec -- vite build && hutch electrobun build --env=stable",
 		"build:canary": "hutch electrobun prepare && hutch pm exec -- vite build && hutch electrobun build --env=canary",
 	},
+	/*
 	electrobun: {
 		version: "2.0.1",
 		// version: "2.0.2-beta.36",
 	},
+	*/
 } satisfies ElectrobunConfig;

@@ -1,10 +1,10 @@
-//@ts-ignore
+// @ts-ignore
 import type { ElectrobunConfig } from "electrobun";
 
 export default {
   app: {
-    name: "hello-world",
-    identifier: "helloworld.electrobun.dev",
+    name: "slop-gpt",
+    identifier: "slopgpt.electrobun.dev",
     version: "0.0.1",
   },
   build: {
@@ -12,17 +12,11 @@ export default {
     cottontail: {
       entrypoint: "src/bun/index.ts",
     },
-    views: {
-      mainview: {
-        entrypoint: "src/mainview/index.ts",
-      },
-    },
     copy: {
-      "src/mainview/index.html": "views/mainview/index.html",
-      "src/mainview/index.css": "views/mainview/index.css",
-	  // "dist/index.html": "views/mainview/index.html",
-	  // "dist/assets": "views/mainview/assets",
+      "dist/index.html": "views/mainview/index.html",
+      "dist/assets": "views/mainview/assets",
     },
+    watchIgnore: ["dist/**"],
     mac: {
       bundleCEF: false,
     },
