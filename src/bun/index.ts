@@ -1,3 +1,4 @@
+//@ts-ignore
 import { BrowserWindow } from "electrobun/main";
 
 // Create the main application window

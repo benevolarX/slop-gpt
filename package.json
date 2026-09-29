@@ -13,10 +13,13 @@
     "format:fix": "oxfmt ."
   },
   "dependencies": {
+    "@solidjs/router": "^2.0.0-next.31",
+    "@solidjs/vite-plugin": "^3.0.0-next.46",
     "node-llama-cpp": "^3.22.1",
     "oxfmt": "^0.71.0",
     "oxlint": "^1.86.0",
     "oxlint-tsgolint": "^7.0.2003",
+    "solid-js": "^2.0.0-rc.11",
     "typescript": "^7.0.2"
   },
   "devDependencies": {
