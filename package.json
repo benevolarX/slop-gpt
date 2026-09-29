@@ -1,8 +1,31 @@
 {
-	"name": "electrobun-hello-world",
-	"version": "1.0.0",
-	"description": "A simple Electrobun app showcasing core features",
-	"devDependencies": {
-		"@types/bun": "latest"
-	}
+  "name": "slop-gpt",
+  "version": "0.0.1",
+  "private": true,
+  "description": "A simple Electrobun app showcasing core features",
+  "type": "module",
+  "scripts": {
+    "dev": "hutch run dev",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "lint:ts": "oxlint --type-aware --type-check",
+    "format": "oxfmt",
+    "format:fix": "oxfmt ."
+  },
+  "dependencies": {
+    "node-llama-cpp": "^3.22.1",
+    "oxfmt": "^0.71.0",
+    "oxlint": "^1.86.0",
+    "oxlint-tsgolint": "^7.0.2003",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^26.6.3"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "packageManager": "bun@1.4.2",
+  "minimumReleaseAge": 1440
 }
