@@ -2,9 +2,6 @@
 
 A simple Electrobun app to get you started with the framework.
 
-.cottontail-compile-cache/
-.cottontail-tmp/
-
 ## What You'll See
 
 This hello world app demonstrates:
