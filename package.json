@@ -13,15 +13,17 @@
     "format:fix": "oxfmt ."
   },
   "dependencies": {
-    "solid-js": "^2.0.0-rc.21",
     "@solidjs/router": "^2.0.0-next.44",
-    "node-llama-cpp": "^3.22.3"
+    "@types/web": "^0.0.366",
+    "mathjs": "^15.2.0",
+    "node-llama-cpp": "^3.22.3",
+    "solid-js": "^2.0.0-rc.21"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "@solidjs/vite-plugin": "^3.0.0-next.57",
-    "@types/bun": "latest",
+    "@types/bun": "^1.4.4",
     "@types/node": "^26.6.6",
     "oxfmt": "^0.78.0",
     "oxlint": "^1.93.0",
