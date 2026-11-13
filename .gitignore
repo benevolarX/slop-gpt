@@ -4,6 +4,3 @@ build/
 dist/
 artifacts/
 *.tsbuildinfo
-.cottontail-tmp/
-.cottontail-compile-cache/
-
