@@ -1,61 +1,13 @@
-# Electrobun Hello World
+# SLOP-GPT
 
-A simple Electrobun app to get you started with the framework.
+## Présentation du projet
+L'idée est de développer une application desktop de conversation avec des modèles de langage exécutés entièrement en local, en s'appuyant sur node-llama-cpp avec electrobun et bun.
 
-## What You'll See
+Le projet ne vise pas uniquement à reproduire une interface de type ChatGPT. Il doit servir d'environnement expérimental permettant de comprendre et expérimenter avec les modèles de langage sans dépendre d'un modèle distante et de ses éventuels quotas. Quelques tools seront disponible ainsi que la possibilité de voir lesquels sont appelés et avec quels paramètres avec le modèle.
 
-This hello world app demonstrates:
+## Ce que ce projet n'est pas 
+Ce projet n'est pas un outil de benchmark ni un outil dédié à la comparaison de modèles locaux GGUF. Ce n'est pas non plus un tutoriel qui déroule des exemples enregistrés. Ce n'est pas non plus une solution complète qui offre une alternative aux harnais réputés. 
 
-- **Native Window**: A cross-platform desktop window
-- **Web-based UI**: Modern HTML, CSS, and JavaScript interface
-- **Simple Architecture**: Clean separation between Cottontail process and UI
-
-## Getting Started
-
-1. Install dependencies:
-
-   ```bash
-   hutch run install
-   ```
-
-2. Run in development mode:
-
-   ```bash
-   hutch run dev
-   ```
-
-3. Build for production:
-   ```bash
-   hutch run build
-   ```
-
-## Project Structure
-
-```
-src/
-├── bun/
-│   └── index.ts      # Main process - creates and manages windows
-└── mainview/
-    ├── index.html    # Your app's UI
-    ├── index.css     # Styles
-    └── index.ts      # View logic
-```
-
-## Next Steps
-
-Ready to build something more complex? Check out:
-
-- **[Documentation](https://framework.blackboard.sh/electrobun/)** - Learn about all Electrobun features
-- **[Examples](https://github.com/blackboardsh/electrobun/tree/main/playground)** - See advanced features like RPC, menus, and system tray
-- **[GitHub](https://github.com/blackboardsh/electrobun)** - Star the repo and join the community
-
-### Add More Features
-
-Want to extend this app? Try adding:
-
-- RPC communication between Cottontail and webview
-- Native menus and system tray
-- File dialogs and system integration
-- Multiple windows and views
-
-Happy building! 🚀
+## Origine du projet
+J'ai voulu tester les ia en local via jav et lm-studio, cependant certains modèles produisait des hallucinations sur des problèmes de logique simple comme : "un livre et une balle coûté ensemble 10 euros, le livre coûte 9 euros de plus que la balle, quel est le prix de la balle ?" 
+J'ai appris par la suite qu'il était possible d'utiliser des tools, ce qui m'a naturellement redirigé vers node-llama-cpp. J'ai expérimenté en ligne de commande avant de découvrir electrobun ce qui m'a permi d'envisager créer une interface pour utiliser cette app.

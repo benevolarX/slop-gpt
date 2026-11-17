@@ -42,7 +42,7 @@ const mainWindow = new BrowserWindow({
     x: 20,
     y: 20,
   },
-  // rpc 
+  // rpc
 });
 
 mainWindow.webview.on("will-navigate", (event: unknown) => {

@@ -1,3 +1,4 @@
+console.log("todo");
 /*
 import { Electroview } from "electrobun/view";
 import type { AppRPC } from "../shared/rpc";

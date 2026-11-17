@@ -13,19 +13,19 @@
     "format:fix": "oxfmt ."
   },
   "dependencies": {
-    "@solidjs/router": "^2.0.0-next.44",
-    "@types/web": "^0.0.366",
+    "@solidjs/router": "^2.0.0",
+    "@types/web": "^0.0.367",
     "mathjs": "^15.2.0",
     "node-llama-cpp": "^3.22.3",
-    "solid-js": "^2.0.0-rc.21"
+    "solid-js": "^2.0.0"
   },
   "devDependencies": {
-    "@solidjs/vite-plugin": "^3.0.0-next.57",
+    "@solidjs/vite-plugin": "^3.0.0",
     "@types/bun": "^1.4.4",
     "@types/node": "^26.6.6",
     "concurrently": "^10.0.7",
-    "oxfmt": "^0.78.0",
-    "oxlint": "^1.93.0",
+    "oxfmt": "^0.79.0",
+    "oxlint": "^1.94.0",
     "oxlint-tsgolint": "^7.0.2007",
     "typescript": "^7.0.2",
     "vite": "^8.3.8"
