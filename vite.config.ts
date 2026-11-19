@@ -1,14 +1,33 @@
-import { defineConfig, lazyPlugins } from "vite-plus";
+//import { defineConfig, lazyPlugins } from "vite-plus";
+import { defineConfig } from "vite";
 import solidPlugin from "@solidjs/vite-plugin";
 import { resolve } from "node:path";
 import { electrobunViteAliases } from "./.hutch/devkit/api/config/electrobun-vite";
 
 export default defineConfig({
+	plugins: [solidPlugin()],
+	resolve: {
+		alias: electrobunViteAliases(resolve(__dirname, ".hutch/devkit")),
+	},
+	root: "src/mainview",
+	build: {
+		outDir: "../../dist",
+		emptyOutDir: true,
+	},
+	server: {
+		port: 5173,
+		strictPort: true,
+	},
+});
+
+
+/*
+export default defineConfig({
   staged: {
     "*": "vp check --fix",
   },
   fmt: {
-    ignorePatterns: ["**/*.md", "**/*.rs"],
+    //ignorePatterns: ["* * /*.md", "** / *.rs"],
   },
   lint: {
     plugins: ["typescript", "unicorn", "oxc"],
@@ -27,7 +46,7 @@ export default defineConfig({
     env: {
       builtin: true,
     },
-    ignorePatterns: ["**/*.md", "**/*.rs"],
+    //ignorePatterns: ["** / *.md", "* * / *.rs"],
     jsPlugins: [
       {
         name: "vite-plus",
@@ -35,7 +54,8 @@ export default defineConfig({
       },
     ],
   },
-  plugins: lazyPlugins(() => [solidPlugin()]),
+  plugins: [solid()],
+  //plugins: lazyPlugins(() => [solidPlugin()]),
   resolve: {
     alias: electrobunViteAliases(resolve(import.meta.dirname, ".hutch/devkit")),
     //alias: electrobunViteAliases(resolve(__dirname, ".hutch/devkit")),
@@ -44,21 +64,20 @@ export default defineConfig({
   build: {
     outDir: "../../dist",
     emptyOutDir: true,
-    /*
-    assetsDir: "assets",
-    rollupOptions: {
-      external: ["fs", "path"], // Pour éviter les erreurs avec Bun
-    },*/
+    //assetsDir: "assets",
+    //rollupOptions: {
+    //  external: ["fs", "path"], // Pour éviter les erreurs avec Bun
+    //},
   },
   server: {
     port: 5173,
     strictPort: true,
-    /*
-    proxy: {
-      "/api": {
-        changeOrigin: true,
-        target: "http://localhost:3001"
-      }
-    }*/
+    //proxy: {
+    //  "/api": {
+    //    changeOrigin: true,
+    //    target: "http://localhost:3001"
+    //  }
+    //}
   },
 });
+*/
