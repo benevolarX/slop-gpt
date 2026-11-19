@@ -1,0 +1,31 @@
+.page {
+  padding: 0;
+  margin: 0;
+  width: 100vw;
+  height: 90vh;
+
+  display: flex;
+  flex-direction: column;
+
+  padding-left: auto;
+}
+
+.principal {
+  display: grid;
+  min-height: 50vh;
+}
+
+.aside-open {
+  grid-template-columns: 1fr auto;
+}
+.aside-close {
+  grid-template-columns: 0 auto;
+}
+/*
+.haut {
+  background-color: chocolate;
+}
+
+.pied {
+  background-color: chocolate;
+}*/

@@ -1,3 +1,3 @@
 export default function SlopFooter() {
-  return <footer>@benevolar</footer>;
+  return <footer class="section pied">@benevolar</footer>;
 }
