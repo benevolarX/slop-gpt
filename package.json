@@ -6,33 +6,35 @@
   "type": "module",
   "scripts": {
     "dev": "hutch run dev",
-    "lint": "oxlint .",
-    "lint:fix": "oxlint --fix .",
-    "lint:ts": "oxlint --type-aware --type-check",
-    "format": "oxfmt",
-    "format:fix": "oxfmt ."
+    "lint": "vp lint .",
+    "lint:fix": "vp lint --fix .",
+    "lint:ts": "vp lint --type-aware --type-check",
+    "format": "vp fmt",
+    "format:fix": "vp fmt .",
+    "prepare": "vp config"
   },
   "dependencies": {
     "@solidjs/router": "^2.0.0",
     "@types/web": "^0.0.367",
     "mathjs": "^15.2.0",
     "node-llama-cpp": "^3.22.3",
-    "solid-js": "^2.0.0"
+    "solid-js": "^2.0.3"
   },
   "devDependencies": {
-    "@solidjs/vite-plugin": "^3.0.0",
-    "@types/bun": "^1.4.4",
+    "@solidjs/vite-plugin": "^3.0.1",
     "@types/node": "^26.6.6",
+    "bun-types": "^1.4.5",
     "concurrently": "^10.0.7",
-    "oxfmt": "^0.79.0",
-    "oxlint": "^1.94.0",
-    "oxlint-tsgolint": "^7.0.2007",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
+    "vite-plus": "1.7.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000"
   },
   "engines": {
     "node": ">=26"
   },
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.4.5",
   "minimumReleaseAge": 1440
 }
