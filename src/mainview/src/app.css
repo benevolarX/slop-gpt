@@ -2,11 +2,9 @@
   padding: 0;
   margin: 0;
   width: 100vw;
-  height: 90vh;
-
-  display: flex;
-  flex-direction: column;
-
+  min-height: 90vh;
+  display: grid;
+  grid-template-rows: 100px auto 80px;
   padding-left: auto;
 }
 
@@ -15,17 +13,31 @@
   min-height: 50vh;
 }
 
+.menu-aside {
+  padding: 20px;
+}
+
 .aside-open {
   grid-template-columns: 1fr auto;
 }
 .aside-close {
   grid-template-columns: 0 auto;
 }
-/*
-.haut {
-  background-color: chocolate;
+
+.aside-close > .menu-aside {
+  visibility: hidden;
 }
 
-.pied {
-  background-color: chocolate;
-}*/
+.prompt-container {
+  padding: 20px;
+}
+
+.prompt-form {
+  display: grid;
+  grid-template-columns: auto 100px 100px;
+  gap: 10px;
+}
+
+.prompt-textarea {
+  min-width: 80vw;
+}
