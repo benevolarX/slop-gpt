@@ -1,5 +1,6 @@
 //@ts-ignore
-import { BrowserWindow, Updater } from "electrobun/main";
+import { BrowserView, BrowserWindow, Updater } from "electrobun/main";
+import type { AppRPC } from "../shared/rpc";
 
 const DEV_SERVER_PORT = 5173;
 const DEV_SERVER_URL = `http://localhost:${DEV_SERVER_PORT}`;
@@ -20,33 +21,31 @@ async function getMainViewUrl(): Promise<string> {
 }
 
 const url = await getMainViewUrl();
-/*
+
 const rpc = BrowserView.defineRPC<AppRPC>({
   handlers: {
     requests: {
-      add: ({ a, b }) => {
+      add: ({ a, b }: { a: number, b: number }) => {
         return { sum: a + b };
       },
     },
-    messages: {},
+    messages: {
+      rendererReady: ({ title }: { title: string}) => console.log("Ready", title),
+    },
   },
-});
-*/
+})
 
 const mainWindow = new BrowserWindow({
   title: "SLOP-GPT",
   url,
   frame: {
-    width: 1920,
-    height: 1080,
-    x: 20,
-    y: 20,
+    width: 1280,
+    height: 720,
+    x: 10,
+    y: 10,
   },
-  // rpc
+  rpc
 });
 
-mainWindow.webview.on("will-navigate", (event: unknown) => {
-  console.log("This view will navigate", event);
-});
-
-console.log("Solid app started!");
+void mainWindow;
+// console.log("Solid app started! ", mainWindow?.title ?? "title");

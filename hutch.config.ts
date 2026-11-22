@@ -1,4 +1,4 @@
-// @hutch cli=0.29.0 cottontail=0.7.3
+// @hutch cli=0.30.0 cottontail=0.7.3
 //@ts-ignore
 import type { ElectrobunConfig } from "electrobun";
 

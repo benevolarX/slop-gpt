@@ -1,18 +1,28 @@
-import { createSignal } from "solid-js"
+//
 //import SlopMenuAside from "./components/slop-menu-aside/index";
 //import SlopFooter from "./components/slop-footer/index";
-import "./app.css";
+//@ts-ignore
+import { Electroview } from "electrobun/view";
+import { createSignal } from "solid-js"
 import { useToggle } from "./hooks/toggle";
+import { rpc } from "./rpc"
+import "./app.css";
 
 export default function App() {
   const { open, toggle} = useToggle(true)
-  //const [open, setOpen] = createSignal(true)
+  const [result, setResult] = createSignal(0)
+  rpc?.request?.add(
+    { a: 2, b: 3 },
+    { maxRequestTime: 5_000 },
+  ).then((r: { sum: number}) => {
+    setResult(r?.sum as number ?? 0)
+  });
 
   return (
     <div class="container page">
       <header class="section haut">
         <button onClick={toggle}> S </button>
-        <h1 class="title"> SLOP-GPT </h1>
+        <h1 class="title"> SLOP-GPT 2 + 3 = {result()} ! </h1>
       </header>
 
       <div class={`section principal ${open() ? "aside-open" : "aside-close"}`}>
