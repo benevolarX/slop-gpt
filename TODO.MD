@@ -1,6 +1,7 @@
-- choisir le modèle à utiliser
 - poser une question (type chatgpt) avec contexte réutilisé
+- choisir le modèle à utiliser
 - activer / désactiver un tool
+- annuler la question 
 - lister les fichiers disponible
 - lire un fichier (dossier spécifique)
 

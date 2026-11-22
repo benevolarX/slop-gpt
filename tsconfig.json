@@ -21,7 +21,8 @@
     "noPropertyAccessFromIndexSignature": true,
     "paths": {
       "*": ["./.hutch/devkit/*"]
-    }
+    },
+    "types": ["bun", "node"],
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist", "build", "../../package/dist"]

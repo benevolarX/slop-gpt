@@ -4,25 +4,41 @@
 //@ts-ignore
 import { Electroview } from "electrobun/view";
 import { createSignal } from "solid-js"
+import { For } from "@solidjs/web";
 import { useToggle } from "./hooks/toggle";
 import { rpc } from "./rpc"
 import "./app.css";
 
 export default function App() {
   const { open, toggle} = useToggle(true)
-  const [result, setResult] = createSignal(0)
-  rpc?.request?.add(
-    { a: 2, b: 3 },
-    { maxRequestTime: 5_000 },
-  ).then((r: { sum: number}) => {
-    setResult(r?.sum as number ?? 0)
-  });
+  let champ!: HTMLTextAreaElement;
+
+  const [messages, setMessages] = createSignal<string[]>([])
+
+  const [ready, setReady] = createSignal(true)
+
+  const send = async () => {
+    let message = ""
+    let p = document.getElementById("my-prompt") as HTMLInputElement
+    if (p) {
+      message = p.value
+      p.value = ""
+      console.log("p : ", message)
+      setMessages(m => [...m, message])
+    }
+    setReady(false)
+    rpc?.request?.prompt({ ask: message}).then((r: { ia: string }) => {
+      setMessages(m => [...m, r?.ia ?? "pas de réponse"])
+      setReady(true)
+    })
+  }   
 
   return (
     <div class="container page">
+      
       <header class="section haut">
         <button onClick={toggle}> S </button>
-        <h1 class="title"> SLOP-GPT 2 + 3 = {result()} ! </h1>
+        <h1 class="title"> SLOP-GPT </h1>
       </header>
 
       <div class={`section principal ${open() ? "aside-open" : "aside-close"}`}>
@@ -31,30 +47,21 @@ export default function App() {
         </aside>
         <main class="prompt-container">
           <div class="prompt-messages">
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consectetur, repellat ipsum. Debitis deserunt et ipsum consectetur aperiam. Explicabo, assumenda iure, nostrum soluta dolore impedit officia vero sequi aperiam, modi ex.
-            </p>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consectetur, repellat ipsum. Debitis deserunt et ipsum consectetur aperiam. Explicabo, assumenda iure, nostrum soluta dolore impedit officia vero sequi aperiam, modi ex.
-            </p>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consectetur, repellat ipsum. Debitis deserunt et ipsum consectetur aperiam. Explicabo, assumenda iure, nostrum soluta dolore impedit officia vero sequi aperiam, modi ex.
-            </p>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consectetur, repellat ipsum. Debitis deserunt et ipsum consectetur aperiam. Explicabo, assumenda iure, nostrum soluta dolore impedit officia vero sequi aperiam, modi ex.
-            </p>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consectetur, repellat ipsum. Debitis deserunt et ipsum consectetur aperiam. Explicabo, assumenda iure, nostrum soluta dolore impedit officia vero sequi aperiam, modi ex.
-            </p>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consectetur, repellat ipsum. Debitis deserunt et ipsum consectetur aperiam. Explicabo, assumenda iure, nostrum soluta dolore impedit officia vero sequi aperiam, modi ex.
-            </p>
+            <For each={messages()}>
+              {
+                (msg) => (
+                  <p>
+                    { msg }
+                  </p>
+                )
+              }
+            </For>
           </div>
           <footer>
             <form class="prompt-form">
-              <textarea class="prompt-textarea" placeholder="tapez votre question ici" ></textarea>
-              <input type="submit" value={"envoyer"}/>
-              <input type="button" value={"annuler"} disabled={true} />
+              <textarea id="my-prompt" ref={(element) => (champ = element)} class="prompt-textarea" placeholder="tapez votre question ici" ></textarea>
+              <input  type="button" value={"envoyer"} onClick={[send, champ.value]} disabled={!ready()}/>
+              <input type="button" value={"annuler"} disabled={ready()} />
             </form>
           </footer>
         </main>

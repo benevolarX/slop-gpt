@@ -5,6 +5,8 @@
     "": {
       "name": "slop-gpt",
       "dependencies": {
+        "@node-llama-cpp/linux-x64": "^3.22.3",
+        "@node-llama-cpp/linux-x64-vulkan": "^3.22.3",
         "@solidjs/router": "^2.0.1",
         "@types/web": "^0.0.367",
         "mathjs": "^15.2.0",

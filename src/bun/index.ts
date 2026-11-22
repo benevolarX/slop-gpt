@@ -1,6 +1,7 @@
 //@ts-ignore
 import { BrowserView, BrowserWindow, Updater } from "electrobun/main";
 import type { AppRPC } from "../shared/rpc";
+import {askIA} from "./ia"
 
 const DEV_SERVER_PORT = 5173;
 const DEV_SERVER_URL = `http://localhost:${DEV_SERVER_PORT}`;
@@ -28,6 +29,9 @@ const rpc = BrowserView.defineRPC<AppRPC>({
       add: ({ a, b }: { a: number, b: number }) => {
         return { sum: a + b };
       },
+      prompt: async ({ask}: { ask: string}) => {
+        return { ia: await askIA(ask) };
+      }
     },
     messages: {
       rendererReady: ({ title }: { title: string}) => console.log("Ready", title),

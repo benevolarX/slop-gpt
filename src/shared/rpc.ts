@@ -9,6 +9,10 @@ export type AppRPC = {
         params: { a: number; b: number },
         response: { sum: number }
       };
+      prompt: {
+        params: { ask: string },
+        response: { ia: string }
+      }
     };
     messages: { rendererReady: { title: string } };
   }>;
@@ -19,11 +23,6 @@ export type AppRPC = {
         params: {}, 
         response: string 
       }
-      /*
-      setProject: {
-        params: { title: string },
-        response: boolean
-      }*/
     };
     messages:  { showStatus: { message: string } };
   }>;
