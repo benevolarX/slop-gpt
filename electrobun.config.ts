@@ -11,10 +11,7 @@ export default {
     mainProcess: "bun",
     bun: {
       entrypoint: "src/bun/index.ts",
-      external: [
-        "node-llama-cpp",
-        "@node-llama-cpp/*",
-      ],
+      external: ["node-llama-cpp", "@node-llama-cpp/*"],
     },
     copy: {
       "dist/index.html": "views/mainview/index.html",
