@@ -1,7 +1,6 @@
 //@ts-ignore
-import { BrowserView, BrowserWindow, Updater } from "electrobun/main";
-import type { AppRPC } from "../shared/rpc";
-import { askIA } from "./ia";
+import { BrowserWindow, Updater } from "electrobun/main";
+import { rpc } from "./rpc"
 
 const DEV_SERVER_PORT = 5173;
 const DEV_SERVER_URL = `http://localhost:${DEV_SERVER_PORT}`;
@@ -23,23 +22,7 @@ async function getMainViewUrl(): Promise<string> {
 
 const url = await getMainViewUrl();
 
-const rpc = BrowserView.defineRPC<AppRPC>({
-  handlers: {
-    requests: {
-      add: ({ a, b }: { a: number; b: number }) => {
-        return { sum: a + b };
-      },
-      prompt: async ({ ask }: { ask: string }) => {
-        return { ia: await askIA(ask) };
-      },
-    },
-    messages: {
-      rendererReady: ({ title }: { title: string }) => console.log("Ready", title),
-    },
-  },
-});
-
-const mainWindow = new BrowserWindow({
+export const mainWindow = new BrowserWindow({
   title: "SLOP-GPT",
   url,
   frame: {

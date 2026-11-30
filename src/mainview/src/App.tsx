@@ -6,14 +6,13 @@ import { Electroview } from "electrobun/view";
 import { createSignal } from "solid-js";
 import { For } from "@solidjs/web";
 import { useToggle } from "./hooks/toggle";
+import { messages, addMsg } from "./hooks/messages"
 import { rpc } from "./rpc";
 import "./app.css";
 
 export default function App() {
   const { open, toggle } = useToggle(true);
   let champ!: HTMLTextAreaElement;
-
-  const [messages, setMessages] = createSignal<string[]>([]);
 
   const [ready, setReady] = createSignal(true);
 
@@ -24,11 +23,13 @@ export default function App() {
       message = p.value;
       p.value = "";
       console.log("p : ", message);
-      setMessages((m) => [...m, message]);
+      addMsg(message)
+      //setMessages((m) => [...m, message]);
     }
     setReady(false);
     rpc?.request?.prompt({ ask: message }).then((r: { ia: string }) => {
-      setMessages((m) => [...m, r?.ia ?? "pas de réponse"]);
+      //setMessages((m) => [...m, r?.ia ?? "pas de réponse"]);
+      addMsg(r?.ia ?? "pas de réponse")
       setReady(true);
     });
   };
@@ -44,7 +45,7 @@ export default function App() {
         <aside class="menu-aside">burger button</aside>
         <main class="prompt-container">
           <div class="prompt-messages">
-            <For each={messages()}>{(msg) => <p>{msg}</p>}</For>
+            <For each={messages}>{(msg) => <p>{msg.msg}</p>}</For>
           </div>
           <footer>
             <form class="prompt-form">

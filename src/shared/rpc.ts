@@ -5,26 +5,22 @@ export type AppRPC = {
   // Fonctions exécutées côté Bun (back)
   bun: RPCSchema<{
     requests: {
-      add: {
-        params: { a: number; b: number };
-        response: { sum: number };
-      };
       prompt: {
         params: { ask: string };
         response: { ia: string };
       };
     };
-    messages: { rendererReady: { title: string } };
+    messages: {};
   }>;
   // Fonctions exécutées côté webview (front)
   webview: RPCSchema<{
     requests: {
-      getDocumentTitle: {
-        params: {};
-        response: string;
+    };
+    messages: { 
+      newMessage: {
+        message: string;
       };
     };
-    messages: { showStatus: { message: string } };
   }>;
 };
 /*
