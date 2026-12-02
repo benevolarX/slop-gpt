@@ -7,6 +7,7 @@ export const rpc = BrowserView.defineRPC<AppRPC>({
   handlers: {
     requests: {
       prompt: async ({ ask }: { ask: string }) => {
+        // todo : askAI(prompt, tool_list)
         return askIA(ask);
       },
     },

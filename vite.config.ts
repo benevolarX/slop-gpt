@@ -5,6 +5,9 @@ import { resolve } from "node:path";
 import { electrobunViteAliases } from "./.hutch/devkit/api/config/electrobun-vite.ts";
 
 export default defineConfig({
+  fmt: {
+    ignorePatterns: [],
+  },
   plugins: [solidPlugin()],
   resolve: {
     alias: electrobunViteAliases(resolve(import.meta.dirname, ".hutch/devkit")),

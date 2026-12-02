@@ -1,6 +1,6 @@
 //@ts-ignore
 import { BrowserWindow, Updater } from "electrobun/main";
-import { rpc } from "./rpc"
+import { rpc } from "./rpc";
 
 const DEV_SERVER_PORT = 5173;
 const DEV_SERVER_URL = `http://localhost:${DEV_SERVER_PORT}`;

@@ -1,12 +1,11 @@
 //
 //import SlopMenuAside from "./components/slop-menu-aside/index";
 //import SlopFooter from "./components/slop-footer/index";
-//@ts-ignore
-import { Electroview } from "electrobun/view";
+//import { Electroview } from "electrobun/view";
 import { createSignal } from "solid-js";
 import { For } from "@solidjs/web";
 import { useToggle } from "./hooks/toggle";
-import { messages, addMsg } from "./hooks/messages"
+import { messages, addMsg } from "./hooks/messages";
 import { rpc } from "./rpc";
 import "./app.css";
 
@@ -23,13 +22,13 @@ export default function App() {
       message = p.value;
       p.value = "";
       console.log("p : ", message);
-      addMsg(message)
+      addMsg(message);
       //setMessages((m) => [...m, message]);
     }
     setReady(false);
     rpc?.request?.prompt({ ask: message }).then((r: { ia: string }) => {
       //setMessages((m) => [...m, r?.ia ?? "pas de réponse"]);
-      addMsg(r?.ia ?? "pas de réponse")
+      addMsg(r?.ia ?? "pas de réponse");
       setReady(true);
     });
   };

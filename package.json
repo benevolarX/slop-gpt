@@ -24,9 +24,16 @@
     "@solidjs/vite-plugin": "^3.0.1",
     "@types/node": "^26.6.11",
     "bun-types": "^1.4.5",
-    "concurrently": "^10.0.7",
+    "concurrently": "^10.1.0",
     "typescript": "^7.0.2",
-    "vite": "^8.4.0"
+    "vite": "^8.4.1"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.14.0",
+      "onFail": "download"
+    }
   },
   "engines": {
     "node": ">=26.13.1"

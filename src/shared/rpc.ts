@@ -14,9 +14,8 @@ export type AppRPC = {
   }>;
   // Fonctions exécutées côté webview (front)
   webview: RPCSchema<{
-    requests: {
-    };
-    messages: { 
+    requests: {};
+    messages: {
       newMessage: {
         message: string;
       };
