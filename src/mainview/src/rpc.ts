@@ -3,6 +3,12 @@ import { Electroview } from "electrobun/view";
 import type { AppRPC } from "../../shared/rpc";
 import { addMsg } from "./hooks/messages";
 
+const TOOLS = {
+  calculator: true,
+  listfiles: true,
+  readfile: true
+}
+
 export const rpc = Electroview.defineRPC<AppRPC>({
   maxRequestTime: 10_000,
   handlers: {
@@ -14,5 +20,11 @@ export const rpc = Electroview.defineRPC<AppRPC>({
     },
   },
 });
+
+export async function sendToAI(prompt: string, tools?: Record<string, boolean>) {
+  rpc?.request?.prompt({ ask: prompt, tools: tools ?? TOOLS })
+  return true
+}
+
 const electroview = new Electroview({ rpc });
 void electroview;

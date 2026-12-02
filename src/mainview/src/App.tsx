@@ -6,8 +6,9 @@ import { createSignal } from "solid-js";
 import { For } from "@solidjs/web";
 import { useToggle } from "./hooks/toggle";
 import { messages, addMsg } from "./hooks/messages";
-import { rpc } from "./rpc";
+import { sendToAI } from "./rpc";
 import "./app.css";
+import MessageMD from "./components/msgmd";
 
 export default function App() {
   const { open, toggle } = useToggle(true);
@@ -21,16 +22,11 @@ export default function App() {
     if (p) {
       message = p.value;
       p.value = "";
-      console.log("p : ", message);
+      console.log("me : ", message);
       addMsg(message);
-      //setMessages((m) => [...m, message]);
     }
     setReady(false);
-    rpc?.request?.prompt({ ask: message }).then((r: { ia: string }) => {
-      //setMessages((m) => [...m, r?.ia ?? "pas de réponse"]);
-      addMsg(r?.ia ?? "pas de réponse");
-      setReady(true);
-    });
+    sendToAI(message).then(_ => setReady(true))
   };
 
   return (
@@ -44,7 +40,7 @@ export default function App() {
         <aside class="menu-aside">burger button</aside>
         <main class="prompt-container">
           <div class="prompt-messages">
-            <For each={messages}>{(msg) => <p>{msg.msg}</p>}</For>
+            <For each={messages}>{(msg) => <MessageMD msg={msg.msg}/>}</For>
           </div>
           <footer>
             <form class="prompt-form">

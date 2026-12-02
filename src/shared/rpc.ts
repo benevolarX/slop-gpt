@@ -6,7 +6,7 @@ export type AppRPC = {
   bun: RPCSchema<{
     requests: {
       prompt: {
-        params: { ask: string };
+        params: { ask: string, tools?: Record<string, boolean> };
         response: { ia: string };
       };
     };
