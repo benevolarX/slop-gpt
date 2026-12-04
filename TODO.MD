@@ -1,10 +1,9 @@
 - [x] poser une question (type chatgpt) avec contexte réutilisé
 - [x] répondre en décalé avec send_ai et send_tool
 - [x] mettre la reponse dans du markdown (marked + DOMPurify)
-- [ ] choisir le modèle à utiliser
 - [ ] activer / désactiver un tool
-- [ ] annuler la question 
 - [ ] lister les fichiers disponible
 - [ ] lire un fichier (dossier spécifique)
-- [ ] choisir un dossier d'exemple d'utilisation 
-- [ ] 
+- [ ] annuler la question 
+- [ ] choisir le modèle à utiliser
+- [ ] faire un dossier d'exemple d'utilisation 

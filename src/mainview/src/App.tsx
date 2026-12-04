@@ -7,13 +7,13 @@ import { For } from "@solidjs/web";
 import { useToggle } from "./hooks/toggle";
 import { messages, addMsg } from "./hooks/messages";
 import { sendToAI } from "./rpc";
-import "./app.css";
 import MessageMD from "./components/msgmd";
+import { ToolsList } from "./components/toolslist";
+import "./app.css";
 
 export default function App() {
   const { open, toggle } = useToggle(true);
   let champ!: HTMLTextAreaElement;
-
   const [ready, setReady] = createSignal(true);
 
   const send = async () => {
@@ -44,6 +44,7 @@ export default function App() {
           </div>
           <footer>
             <form class="prompt-form">
+              <ToolsList/>
               <textarea
                 id="my-prompt"
                 ref={(element) => (champ = element)}

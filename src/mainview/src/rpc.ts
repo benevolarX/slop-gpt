@@ -26,5 +26,9 @@ export async function sendToAI(prompt: string, tools?: Record<string, boolean>) 
   return true
 }
 
+export async function getToolsList(): Promise<Record<string, string>> {
+  return await rpc?.request?.getToolsList() as Record<string, string>
+}
+
 const electroview = new Electroview({ rpc });
 void electroview;

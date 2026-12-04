@@ -6,9 +6,14 @@ export type AppRPC = {
   bun: RPCSchema<{
     requests: {
       prompt: {
+        // ask => prompt
         params: { ask: string, tools?: Record<string, boolean> };
-        response: { ia: string };
+        response: { ia: string }; // return id request generated
       };
+      getToolsList: {
+        params: {};
+        response: { tools: Record<string, string> } // name - description
+      }
     };
     messages: {};
   }>;
@@ -17,47 +22,10 @@ export type AppRPC = {
     requests: {};
     messages: {
       newMessage: {
+        // idrequest 
         message: string;
       };
+      // sendToolsList
     };
   }>;
 };
-/*
-export type AppRPC = {
-  bun: RPCSchema<{
-    requests: {
-      generate: {
-        params: {
-          prompt: string;
-          requestId: string;
-        };
-        response: {
-          accepted: boolean;
-        };
-      };
-    };
-
-    messages: {};
-  }>;
-
-  webview: RPCSchema<{
-    requests: {};
-
-    messages: {
-      token: {
-        requestId: string;
-        text: string;
-      };
-
-      generationFinished: {
-        requestId: string;
-      };
-
-      generationError: {
-        requestId: string;
-        error: string;
-      };
-    };
-  }>;
-};
-*/

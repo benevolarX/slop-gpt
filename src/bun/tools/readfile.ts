@@ -1,8 +1,10 @@
 import { defineChatSessionFunction } from "node-llama-cpp";
 import { send } from "../utils";
 
+export const description = "lire un fichier dont le nom est donné en paramètre"
+
 export const readfile = defineChatSessionFunction({
-  description: "",
+  description,
   params: {
     type: "object",
     properties: {

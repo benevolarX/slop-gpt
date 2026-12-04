@@ -2,7 +2,7 @@
 import path from "node:path";
 import { getLlama, LlamaChatSession } from "node-llama-cpp";
 import { send } from "./utils";
-import { calculator, listfiles, readfile } from "./tools/index";
+import { tools as toolList } from "./tools/index";
 
 const EXT = "gguf";
 const NAME = "Qwen3.5-9B.Q4_K_M";
@@ -22,20 +22,19 @@ const session = new LlamaChatSession({
   contextSequence: context.getSequence(),
 });
 
-const fns = {
-  calculator: calculator,
-  listfiles: listfiles,
-  readfile: readfile,
-};
-/*
-export async function loadModel({ url }: { url: string }) {
-  return true
-}
-*/
 export async function askIA(ask: string, tools: Record<string, boolean> = {}): Promise<void> {
-  let functions = Object.fromEntries(Object.entries(fns).filter(([key]) => tools[key] === true)) as Partial<typeof fns>;
+
+  let functions = Object.fromEntries(Object.entries(toolList).filter(([key]) => tools[key] === true)) as Partial<typeof toolList>;
+  
   send("tools autorisés : " + Object.keys(functions).join(' '))
-  await session.promptWithMeta(ask, { functions }).then((result) => {
+  let fns = {}
+  for (let [k, v] of Object.entries(functions)) {
+    if (v) {
+      fns = { ...fns, [k]: v.fn }
+    }
+  }
+  // 
+  await session.promptWithMeta(ask, { functions: fns }).then((result) => {
     console.log("Stop reason:", result.stopReason);
     send(result.responseText);
   });

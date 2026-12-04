@@ -2,9 +2,10 @@ import { defineChatSessionFunction } from "node-llama-cpp";
 import { evaluate, format } from "mathjs";
 import { send } from "../utils";
 
+export const description = "Évalue une expression mathématique (ex: '2 * (3 + 4) ^ 2', 'sqrt(144)'). attention utiliser le symbole '*' et non 'x' pour la multiplication"
+
 export const calculator = defineChatSessionFunction({
-  description:
-    "Évalue une expression mathématique (ex: '2 * (3 + 4) ^ 2', 'sqrt(144)'). attention utiliser le symbole '*' et non 'x' pour la multiplication",
+  description,
   params: {
     type: "object",
     properties: {
