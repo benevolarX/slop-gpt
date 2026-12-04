@@ -4,7 +4,6 @@
 //import { Electroview } from "electrobun/view";
 import { createSignal } from "solid-js";
 import { For } from "@solidjs/web";
-import { useToggle } from "./hooks/toggle";
 import { messages, addMsg } from "./hooks/messages";
 import { sendToAI } from "./rpc";
 import MessageMD from "./components/msgmd";
@@ -12,7 +11,6 @@ import { ToolsList } from "./components/toolslist";
 import "./app.css";
 
 export default function App() {
-  const { open, toggle } = useToggle(true);
   let champ!: HTMLTextAreaElement;
   const [ready, setReady] = createSignal(true);
 
@@ -32,38 +30,46 @@ export default function App() {
   return (
     <div class="container page">
       <header class="section haut">
-        <button onClick={toggle}> S </button>
         <h1 class="title"> SLOP-GPT </h1>
       </header>
 
       <div class={`section principal ${open() ? "aside-open" : "aside-close"}`}>
-        <aside class="menu-aside">burger button</aside>
         <main class="prompt-container">
           <div class="prompt-messages">
-            <For each={messages}>{(msg) => <MessageMD msg={msg.msg}/>}</For>
+            <For each={messages}>{(msg) => <MessageMD msg={msg}/>}</For>
           </div>
           <footer>
             <form class="prompt-form">
-              <ToolsList/>
-              <textarea
-                id="my-prompt"
-                ref={(element) => (champ = element)}
-                class="prompt-textarea"
-                placeholder="tapez votre question ici"
-              ></textarea>
-              <input
-                type="button"
-                value={"envoyer"}
-                onClick={[send, champ.value]}
-                disabled={!ready()}
-              />
-              <input type="button" value={"annuler"} disabled={ready()} />
+              <fieldset>
+                <legend>tools</legend>
+                <ToolsList/>
+              </fieldset>
+              
+              <fieldset>
+                <legend>prompt</legend>
+                <textarea
+                  id="my-prompt"
+                  ref={(element) => (champ = element)}
+                  class="prompt-textarea"
+                  placeholder="tapez votre question ici"
+                ></textarea>
+              </fieldset>
+
+              <fieldset>
+                <legend>actions</legend>
+                <input
+                  type="button"
+                  value={"envoyer"}
+                  onClick={[send, champ.value]}
+                  disabled={!ready()}
+                />
+                <input type="button" value={"annuler"} disabled={ready()} />
+              </fieldset>
+              
             </form>
           </footer>
         </main>
       </div>
-
-      <footer class="section pied">@benevolar</footer>
     </div>
   );
 }

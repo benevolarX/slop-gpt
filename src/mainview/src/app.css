@@ -1,41 +1,24 @@
 .page {
   padding: 0;
   margin: 0;
-  width: 100vw;
-  min-height: 90vh;
-  display: grid;
-  grid-template-rows: 100px auto 80px;
+  min-width: 80vw;
+  min-height: 80vh;
   padding-left: auto;
 }
 
 .principal {
-  display: grid;
   min-height: 50vh;
 }
 
-.menu-aside {
-  padding: 20px;
-}
-
-.aside-open {
-  grid-template-columns: 1fr auto;
-}
-.aside-close {
-  grid-template-columns: 0 auto;
-}
-
-.aside-close > .menu-aside {
-  visibility: hidden;
-}
-
 .prompt-container {
-  padding: 20px;
+  margin: 15px;
+  padding: 15px;
 }
 
-.prompt-form {
-  display: grid;
-  grid-template-columns: auto 100px 100px;
-  gap: 10px;
+.prompt-messages {
+  overflow: auto;
+  max-height: 70vh;
+  padding: 10px;
 }
 
 .prompt-textarea {

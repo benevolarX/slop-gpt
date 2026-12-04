@@ -1,0 +1,15 @@
+
+.msg_me {
+  background-color: rgb(0, 101, 72);
+  text-align: right;
+}
+
+.msg_tool {
+  background-color: rgb(0, 78, 181);
+  text-align: center;
+}
+
+.msg_ia {
+  background-color: rgb(118, 18, 18);
+  text-align: left;
+}

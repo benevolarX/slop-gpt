@@ -15,7 +15,12 @@ export const rpc = Electroview.defineRPC<AppRPC>({
     requests: {},
     messages: {
       newMessage: ({ message }: { message: string }) => {
-        addMsg(message);
+        if (message.startsWith("tool")) {
+          addMsg(message, "tool");
+        }
+        else {
+          addMsg(message, "ia");
+        }
       },
     },
   },

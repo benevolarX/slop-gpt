@@ -20,10 +20,8 @@ export const calculator = defineChatSessionFunction({
     try {
       console.log("toll called for : ", expression.toString());
       send("tool is called for " + expression.toString());
-      let result = evaluate(expression);
-      send("result : " + result);
-      let correct = format(result, { precision: 14 });
-      send("result correct : " + correct);
+      let correct = format(evaluate(expression), { precision: 14 });
+      send("tool result correct : " + correct);
       return JSON.stringify({ ok: true, val: Number(correct) });
     } catch (err) {
       let message = `Erreur : ${(err as Error).message}`;
