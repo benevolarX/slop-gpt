@@ -1,7 +1,7 @@
 //@ts-ignore
 import { Electroview } from "electrobun/view";
 import type { AppRPC } from "../../shared/rpc";
-import { addMsg } from "./hooks/messages";
+import { addMsg } from "./store/messages";
 
 const TOOLS = {
   calculator: true,

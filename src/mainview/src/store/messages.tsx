@@ -7,10 +7,6 @@ export type Messages = {
 };
 
 const [messages, setMessages] = createStore<Messages[]>([]);
-
-const addMsg = (msg: string, who: string = "me") =>
-  setMessages((draft) => {
-    return [...draft, { id: 0, msg, who }];
-  });
+const addMsg = (msg: string, who: string = "me") => setMessages((draft) => [...draft, { id: 0, msg, who }]);
 
 export { messages, addMsg };

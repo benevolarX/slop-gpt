@@ -4,7 +4,7 @@
 //import { Electroview } from "electrobun/view";
 import { createSignal } from "solid-js";
 import { For } from "@solidjs/web";
-import { messages, addMsg } from "./hooks/messages";
+import { messages, addMsg } from "./store/messages";
 import { sendToAI } from "./rpc";
 import MessageMD from "./components/msgmd";
 import { ToolsList } from "./components/toolslist";
@@ -40,10 +40,8 @@ export default function App() {
           </div>
           <footer>
             <form class="prompt-form">
-              <fieldset>
-                <legend>tools</legend>
-                <ToolsList/>
-              </fieldset>
+              
+              <ToolsList/>
               
               <fieldset>
                 <legend>prompt</legend>

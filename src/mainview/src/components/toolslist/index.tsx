@@ -1,6 +1,7 @@
 import { createSignal, For } from "solid-js";
 import { ToolBtn } from "../toolbtn";
 import { getToolsList } from "../../rpc";
+import "./style.css"
 
 interface IProps {
   //tools: Record<string, boolean>
@@ -21,11 +22,12 @@ export function ToolsList(props: IProps) {
       return rep
     })
   })
-  return <>
+  return <fieldset class="listtool">
+    <legend>tools</legend>
     <For each={Object.entries(tools())}>
       {([name, state]) => (
         <ToolBtn name={name} description={state.desc} enabled={state.enable} />
       )}
     </For>
-  </>
+  </fieldset>
 }

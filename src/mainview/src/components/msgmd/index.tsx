@@ -1,7 +1,7 @@
 import { marked } from 'marked';
 import { createMemo } from 'solid-js';
 // import DOMPurify from 'dompurify';
-import { type Messages } from "../../hooks/messages"
+import { type Messages } from "../../store/messages"
 import "./style.css"
 
 interface IProps {
