@@ -12,7 +12,7 @@ interface PromptParams {
 export const rpc = BrowserView.defineRPC<AppRPC>({
   handlers: {
     requests: {
-      prompt: async (params: PromptParams) => {
+      prompt: async (params: PromptParams): Promise<string> => {
         let tools: Record<string, boolean> = params.tools ?? {}
         // todo : askAI(prompt, tool_list)
         return askIA(params.ask, tools);

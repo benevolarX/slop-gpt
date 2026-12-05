@@ -4,15 +4,17 @@ import { getToolsList } from "../../rpc";
 import "./style.css"
 
 interface IProps {
-  //tools: Record<string, boolean>
-}
+  value: { [k: string]: ToolState };
+  onChange: (value: { [k: string]: ToolState }) => void;
+};
 
-interface ToolState {
+export interface ToolState {
   desc: string,
   enable: boolean
 }
 
 export function ToolsList(props: IProps) {
+
   const [tools] = createSignal(() => {
     return getToolsList().then(r => {
       let rep: Record<string, ToolState> = {}
@@ -22,6 +24,7 @@ export function ToolsList(props: IProps) {
       return rep
     })
   })
+
   return <fieldset class="listtool">
     <legend>tools</legend>
     <For each={Object.entries(tools())}>

@@ -3,6 +3,7 @@ import path from "node:path";
 import { getLlama, LlamaChatSession } from "node-llama-cpp";
 import { send } from "./utils";
 import { tools as toolList } from "./tools/index";
+import { nanoid } from "nanoid"
 
 const EXT = "gguf";
 const NAME = "Qwen3.5-9B.Q4_K_M";
@@ -22,7 +23,8 @@ const session = new LlamaChatSession({
   contextSequence: context.getSequence(),
 });
 
-export async function askIA(ask: string, tools: Record<string, boolean> = {}): Promise<void> {
+export async function askIA(ask: string, tools: Record<string, boolean> = {}): Promise<string> {
+  let id = nanoid()
 
   let functions = Object.fromEntries(Object.entries(toolList).filter(([key]) => tools[key] === true)) as Partial<typeof toolList>;
   
@@ -34,8 +36,9 @@ export async function askIA(ask: string, tools: Record<string, boolean> = {}): P
     }
   }
   // 
-  await session.promptWithMeta(ask, { functions: fns }).then((result) => {
+  session.promptWithMeta(ask, { functions: fns }).then((result) => {
     console.log("Stop reason:", result.stopReason);
-    send(result.responseText);
+    send(result.responseText); // id 
   });
+  return id;
 }

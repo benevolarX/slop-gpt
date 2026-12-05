@@ -1,4 +1,4 @@
-// @hutch cli=0.31.0 cottontail=0.7.3
+// @hutch cli=0.31.0 cottontail=0.7.8
 //@ts-ignore
 import type { ElectrobunConfig } from "electrobun";
 
@@ -15,6 +15,6 @@ export default {
       "hutch electrobun prepare && hutch pm exec -- vite build && hutch electrobun build --env=canary",
   },
   electrobun: {
-    version: "2.0.6",
+    version: "2.0.8",
   },
 } satisfies ElectrobunConfig;

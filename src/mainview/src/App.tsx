@@ -7,24 +7,33 @@ import { For } from "@solidjs/web";
 import { messages, addMsg } from "./store/messages";
 import { sendToAI } from "./rpc";
 import MessageMD from "./components/msgmd";
-import { ToolsList } from "./components/toolslist";
+import { ToolsList, type ToolState } from "./components/toolslist";
 import "./app.css";
+import { SlopTextarea } from "./components/slop-textarea";
 
 export default function App() {
-  let champ!: HTMLTextAreaElement;
+  //let champ!: HTMLTextAreaElement;
   const [ready, setReady] = createSignal(true);
+  const [textarea, setTextarea] = createSignal("");
+  const [checked, setChecked] = createSignal<{ [key: string]: ToolState }>({});
 
-  const send = async () => {
-    let message = "";
-    let p = document.getElementById("my-prompt") as HTMLInputElement;
-    if (p) {
-      message = p.value;
-      p.value = "";
-      console.log("me : ", message);
-      addMsg(message);
+  const send = async (msg: string, tools: { [key: string]: ToolState }) => {
+    if (msg != "") {
+      console.log("me : ", msg);
+      setTextarea("")
+      addMsg(msg);
     }
     setReady(false);
-    sendToAI(message).then(_ => setReady(true))
+    let t = {}
+    for (let [k, v] of Object.entries(tools)) {
+      t = { ...t, [k]: v.enable }
+    }
+    sendToAI(msg, t).then(_ => setReady(true))
+  };
+
+  const handleSubmit = (e: SubmitEvent) => {
+    e.preventDefault();
+    send(textarea(), checked());
   };
 
   return (
@@ -39,26 +48,17 @@ export default function App() {
             <For each={messages}>{(msg) => <MessageMD msg={msg}/>}</For>
           </div>
           <footer>
-            <form class="prompt-form">
+            <form class="prompt-form" onSubmit={handleSubmit}>
               
-              <ToolsList/>
+              <ToolsList value={checked()} onChange={setChecked} />
               
-              <fieldset>
-                <legend>prompt</legend>
-                <textarea
-                  id="my-prompt"
-                  ref={(element) => (champ = element)}
-                  class="prompt-textarea"
-                  placeholder="tapez votre question ici"
-                ></textarea>
-              </fieldset>
+              <SlopTextarea value={textarea()} onChange={setTextarea} />
 
               <fieldset>
                 <legend>actions</legend>
                 <input
-                  type="button"
+                  type="submit"
                   value={"envoyer"}
-                  onClick={[send, champ.value]}
                   disabled={!ready()}
                 />
                 <input type="button" value={"annuler"} disabled={ready()} />
