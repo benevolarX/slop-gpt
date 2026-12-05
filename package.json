@@ -14,21 +14,21 @@
     "prepare": "vp config"
   },
   "dependencies": {
-    "@solidjs/router": "^2.0.1",
-    "@types/web": "^0.0.368",
-    "marked": "^18.4.0",
-    "mathjs": "^15.3.0",
-    "nanoid": "^6.0.2",
-    "node-llama-cpp": "^3.22.4",
-    "solid-js": "^2.0.4"
+    "@solidjs/router": "~2.0.1",
+    "@types/web": "~0.0.368",
+    "marked": "~18.4.0",
+    "mathjs": "~15.3.0",
+    "nanoid": "~6.0.2",
+    "node-llama-cpp": "~3.22.4",
+    "solid-js": "~2.0.4"
   },
   "devDependencies": {
-    "@solidjs/vite-plugin": "^3.0.1",
-    "@types/node": "^26.6.11",
-    "bun-types": "^1.4.5",
-    "concurrently": "^10.1.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.1"
+    "@solidjs/vite-plugin": "~3.0.1",
+    "@types/node": "~26.6.11",
+    "bun-types": "~1.4.5",
+    "concurrently": "~10.1.0",
+    "typescript": "~7.0.2",
+    "vite": "~8.4.1"
   },
   "devEngines": {
     "runtime": {

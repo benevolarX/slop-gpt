@@ -7,12 +7,16 @@ export type AppRPC = {
     requests: {
       prompt: {
         // ask => prompt
-        params: { ask: string, tools?: Record<string, boolean> };
+        params: { ask: string, tools?: Record<string, boolean>, gguf?: string|null };
         response: { ia: string }; // return id request generated
       };
       getToolsList: {
         params: {};
         response: { tools: Record<string, string> } // name - description
+      },
+      selectModel: {
+        params: {};
+        response: { fileName: string }
       }
     };
     messages: {};

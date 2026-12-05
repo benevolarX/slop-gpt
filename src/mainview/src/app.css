@@ -1,26 +1,36 @@
 .page {
   padding: 0;
   margin: 0;
-  min-width: 80vw;
-  min-height: 80vh;
+  min-width: 90vw;
+  min-height: 90vh;
+  max-height: 99vh;
+  height: 100dvh;
   padding-left: auto;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
-.principal {
-  min-height: 50vh;
+.section-title {
+  grid-row: 1;
 }
 
 .prompt-container {
+  grid-row: 2;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.prompt-messages {
+  min-height: 0;
+  overflow-y: auto;
   margin: 15px;
   padding: 15px;
 }
 
-.prompt-messages {
-  overflow: auto;
-  max-height: 70vh;
-  padding: 10px;
+.slop-footer {
+  grid-row: 3;
 }
 
 .prompt-textarea {
-  min-width: 80vw;
+  min-width: 90vw;
 }

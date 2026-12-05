@@ -26,13 +26,17 @@ export const rpc = Electroview.defineRPC<AppRPC>({
   },
 });
 
-export async function sendToAI(prompt: string, tools?: Record<string, boolean>) {
-  rpc?.request?.prompt({ ask: prompt, tools: tools ?? TOOLS })
+export async function sendToAI(prompt: string, tools?: Record<string, boolean>, gguf?: string|null) {
+  rpc?.request?.prompt({ ask: prompt, tools: tools ?? TOOLS, gguf: gguf ?? null })
   return true
 }
 
 export async function getToolsList(): Promise<Record<string, string>> {
   return await rpc?.request?.getToolsList() as Record<string, string>
+}
+
+export async function openModel(): Promise<{ fileName: string }> {
+  return await rpc?.request?.selectModel()
 }
 
 const electroview = new Electroview({ rpc });
