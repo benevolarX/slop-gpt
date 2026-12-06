@@ -4,7 +4,7 @@
 - [x] colorer les messages me/tool/ai 
 - [x] choisir le modèle à utiliser
 - [x] activer un tool
-- [ ] désactiver un tool
+- [x] désactiver un tool
 - [ ] lister les fichiers disponible
 - [ ] lire un fichier (dossier spécifique)
 - [ ] annuler la question 
